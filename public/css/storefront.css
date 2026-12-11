@@ -1,35 +1,3 @@
-@font-face {
-  font-family: "LeJeuneDeck";
-  src: url("https://www.ralphlauren.global/on/demandware.static/-/Library-Sites-RalphLauren_EU_Library/en_IN/v1796973407076/_common/fonts/df-refresh/Fonts/LeJeuneDeck-Regular-Web.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "FoundersGroteskText";
-  src: url("https://www.ralphlauren.global/on/demandware.static/-/Library-Sites-RalphLauren_EU_Library/en_IN/v1796973407076/_common/fonts/df-refresh/Fonts/FoundersGroteskTextWeb-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "FoundersGroteskText";
-  src: url("https://www.ralphlauren.global/on/demandware.static/-/Library-Sites-RalphLauren_EU_Library/en_IN/v1796973407076/_common/fonts/df-refresh/Fonts/FoundersGroteskTextWeb-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "FoundersGroteskMono";
-  src: url("https://www.ralphlauren.global/on/demandware.static/-/Library-Sites-RalphLauren_EU_Library/en_IN/v1796973407076/_common/fonts/df-refresh/Fonts/FoundersGroteskMonoWeb-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --rl-navy: #041e3a;
   --rl-ink: #1c1917;
@@ -37,9 +5,9 @@
   --rl-ivory: #fafaf9;
   --rl-border: #d6d3d1;
   --rl-gold: #a16207;
-  --font-display: "LeJeuneDeck", "Cormorant", Georgia, "Times New Roman", serif;
-  --font-sans: "FoundersGroteskText", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "FoundersGroteskMono", "Montserrat", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Cormorant", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Montserrat", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 *:focus-visible {

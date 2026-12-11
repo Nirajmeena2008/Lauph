@@ -6,11 +6,11 @@
       "destination": "/api/index.js"
     },
     {
-      "source": "/on/demandware.static/Sites-RalphLauren_Global-Site/-/en_IN/v1796973407076/(.*)",
+      "source": "/on/demandware.static/Sites-Khaite_Global-Site/-/en_IN/v1796973407076/(.*)",
       "destination": "/$1"
     },
     {
-      "source": "/on/demandware.static/-/Library-Sites-RalphLauren_EU_Library/en_IN/v1796973407076/(.*)",
+      "source": "/on/demandware.static/-/Library-Sites-Khaite_EU_Library/en_IN/v1796973407076/(.*)",
       "destination": "/$1"
     },
     {

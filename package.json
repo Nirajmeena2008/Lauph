@@ -1,7 +1,7 @@
 {
-  "name": "ralphlauren-global-rebuild",
+  "name": "khaite-women-storefront",
   "version": "1.0.0",
-  "description": "Architectural rebuild of Ralph Lauren Global (en_IN) storefront verified with REA",
+  "description": "Architectural rebuild of KHAITE Women (en_IN) luxury storefront",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

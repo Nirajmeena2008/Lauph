@@ -7,9 +7,9 @@ const PORT = process.env.PORT || 4173;
 const PUBLIC_DIR = path.join(__dirname, "public");
 
 const STATIC_SITE_PREFIX =
-  "/on/demandware.static/Sites-RalphLauren_Global-Site/-/en_IN/v1796973407076";
+  "/on/demandware.static/Sites-Khaite_Global-Site/-/en_IN/v1796973407076";
 const STATIC_LIB_PREFIX =
-  "/on/demandware.static/-/Library-Sites-RalphLauren_EU_Library/en_IN/v1796973407076";
+  "/on/demandware.static/-/Library-Sites-Khaite_EU_Library/en_IN/v1796973407076";
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -25,7 +25,7 @@ const MIME_TYPES = {
 const PRODUCTS = {
   "RL-W01": {
     id: "RL-W01",
-    brand: "Ralph Lauren Collection",
+    brand: "KHAITE Collection",
     name: "Ivory Satin Bias Dress & Camel Coat",
     priceUsd: 1490,
     category: "Collection",
@@ -38,7 +38,7 @@ const PRODUCTS = {
   },
   "RL-W02": {
     id: "RL-W02",
-    brand: "Ralph Lauren Collection",
+    brand: "KHAITE Collection",
     name: "Cream Cashmere Wrap Coat",
     priceUsd: 2290,
     category: "Outerwear",
@@ -51,7 +51,7 @@ const PRODUCTS = {
   },
   "RL-W03": {
     id: "RL-W03",
-    brand: "Polo Ralph Lauren",
+    brand: "KHAITE Atelier",
     name: "Charcoal Tailored Coat & Ivory Dress",
     priceUsd: 895,
     category: "Outerwear",
@@ -64,7 +64,7 @@ const PRODUCTS = {
   },
   "RL-W04": {
     id: "RL-W04",
-    brand: "Lauren Ralph Lauren",
+    brand: "KHAITE Studio",
     name: "Black Silk Evening Dress & Trench",
     priceUsd: 640,
     category: "Eveningwear",
@@ -213,5 +213,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, "127.0.0.1", () => {
-  console.log(`Ralph Lauren Global (en_IN) rebuild listening on http://127.0.0.1:${PORT}/in/en?ab=Geo_iINrUS_dEU&locale=en_IN`);
+  console.log(`KHAITE Women (en_IN) storefront listening on http://127.0.0.1:${PORT}/in/en?ab=Geo_iINrUS_dEU&locale=en_IN`);
 });

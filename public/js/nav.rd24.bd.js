@@ -40,7 +40,7 @@
       columns: [
         {
           heading: "Women's Lines",
-          links: ["Ralph Lauren Collection", "Polo Ralph Lauren Women", "Lauren Ralph Lauren", "RLX Women"],
+          links: ["KHAITE Collection", "KHAITE Atelier", "KHAITE Studio", "KHAITE Essentials"],
         },
         {
           heading: "Signature Pieces",
@@ -54,12 +54,12 @@
           href: "#for-you-section",
         },
         {
-          title: "Polo Women",
+          title: "KHAITE Atelier",
           img: "https://i.pinimg.com/736x/33/43/34/3343349fb5f411d08850a4086585f5b1.jpg",
           href: "#for-you-section",
         },
         {
-          title: "Lauren",
+          title: "KHAITE Studio",
           img: "https://i.pinimg.com/736x/4b/1a/9d/4b1a9dde7fd33610384d8dddde1b23e2.jpg",
           href: "#atelier",
         },
@@ -152,7 +152,7 @@
     discover: {
       columns: [
         {
-          heading: "World of RL Women",
+          heading: "World of KHAITE",
           links: ["Winter 2026 Campaign", "The Women's Atelier", "Heritage Craftsmanship", "Runway Archive"],
         },
       ],

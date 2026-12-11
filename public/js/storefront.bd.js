@@ -131,7 +131,7 @@
       var input = form.querySelector("input[type='email']");
       if (!input || !input.value.trim()) return;
       if (window.AEPTrack) window.AEPTrack.emailSignup("footer");
-      if (status) status.textContent = "Thank you for subscribing to Ralph Lauren.";
+      if (status) status.textContent = "Thank you for subscribing to KHAITE.";
       input.value = "";
     });
   }

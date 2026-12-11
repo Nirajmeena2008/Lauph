@@ -3,7 +3,7 @@ const { URL } = require("url");
 const PRODUCTS = {
   "RL-W01": {
     id: "RL-W01",
-    brand: "Ralph Lauren Collection",
+    brand: "KHAITE Collection",
     name: "Ivory Satin Bias Dress & Camel Coat",
     priceUsd: 1490,
     category: "Collection",
@@ -16,7 +16,7 @@ const PRODUCTS = {
   },
   "RL-W02": {
     id: "RL-W02",
-    brand: "Ralph Lauren Collection",
+    brand: "KHAITE Collection",
     name: "Cream Cashmere Wrap Coat",
     priceUsd: 2290,
     category: "Outerwear",
@@ -29,7 +29,7 @@ const PRODUCTS = {
   },
   "RL-W03": {
     id: "RL-W03",
-    brand: "Polo Ralph Lauren",
+    brand: "KHAITE Atelier",
     name: "Charcoal Tailored Coat & Ivory Dress",
     priceUsd: 895,
     category: "Outerwear",
@@ -42,7 +42,7 @@ const PRODUCTS = {
   },
   "RL-W04": {
     id: "RL-W04",
-    brand: "Lauren Ralph Lauren",
+    brand: "KHAITE Studio",
     name: "Black Silk Evening Dress & Trench",
     priceUsd: 640,
     category: "Eveningwear",
