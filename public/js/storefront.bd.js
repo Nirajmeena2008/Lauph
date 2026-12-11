@@ -18,6 +18,9 @@
         tabPanels.forEach(function (panel) {
           var isMatch = panel.getAttribute("data-tab-panel") === targetId;
           panel.hidden = !isMatch;
+          if (isMatch && window.MotionEffects) {
+            window.MotionEffects.animatePanel(panel);
+          }
         });
         if (targetId === "for-you-wishlist-tab" && !wishlistLoaded) {
           loadWishlist();
@@ -106,11 +109,17 @@
           addBtn.addEventListener("click", function () {
             cartCount += 1;
             var badge = document.getElementById("bag-count");
-            if (badge) badge.textContent = String(cartCount);
+            if (badge) {
+              badge.textContent = String(cartCount);
+              if (window.MotionEffects) window.MotionEffects.popBag(badge);
+            }
             modal.hidden = true;
           });
         }
         modal.hidden = false;
+        if (window.MotionEffects) {
+          window.MotionEffects.openModal(modal.querySelector(".modal-card"));
+        }
       });
   }
 
