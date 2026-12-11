@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/on/demandware.static/Sites-RalphLauren_Global-Site/-/en_IN/v1796973407076/(.*)",
+      "destination": "/$1"
+    },
+    {
+      "source": "/on/demandware.static/-/Library-Sites-RalphLauren_EU_Library/en_IN/v1796973407076/(.*)",
+      "destination": "/$1"
+    },
+    {
+      "source": "/in/en",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
+    }
+  ]
+}

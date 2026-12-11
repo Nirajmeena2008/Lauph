@@ -1,0 +1,9 @@
+{
+  "name": "ralphlauren-global-rebuild",
+  "version": "1.0.0",
+  "description": "Architectural rebuild of Ralph Lauren Global (en_IN) storefront verified with REA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
