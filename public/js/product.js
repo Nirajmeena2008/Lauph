@@ -6,6 +6,7 @@
 
   var params = new URLSearchParams(window.location.search);
   var pid = params.get("pid") || "RL-W01";
+  var initialColor = params.get("color") || "";
   var product = catData.getById(pid) || catData.products[0];
 
   function renderPdp() {
@@ -25,6 +26,15 @@
 
     var wishlistIds = catData.getWishlistIds();
     var isSaved = wishlistIds.indexOf(product.id) !== -1;
+    var colorOptions = catData.getColorOptions ? catData.getColorOptions(product) : [{ hex: "#f5f0e6", name: product.color }];
+    var activeColorIdx = 0;
+    if (initialColor) {
+      var foundIdx = colorOptions.findIndex(function (c) {
+        return c.name.toLowerCase() === initialColor.toLowerCase();
+      });
+      if (foundIdx !== -1) activeColorIdx = foundIdx;
+    }
+    var selectedColor = (colorOptions[activeColorIdx] && colorOptions[activeColorIdx].name) || product.color;
 
     if (container) {
       container.innerHTML =
@@ -39,11 +49,15 @@
         '<p class="pdp-price">' + product.priceInr + "</p>" +
         '<p class="pdp-desc">' + product.description + "</p>" +
         '<div class="pdp-option-block">' +
-        '<span class="pdp-label">Colour: <strong>' + product.color + "</strong></span>" +
-        '<div class="swatch-row" style="margin-top:8px;">' +
-        (product.swatches || [])
-          .map(function (hex, idx) {
-            return '<span class="swatch-dot' + (idx === 0 ? " is-selected" : "") + '" style="background:' + hex + ';width:20px;height:20px;"></span>';
+        '<span class="pdp-label">Colour: <strong id="pdp-color-label">' + selectedColor + "</strong></span>" +
+        '<div class="swatch-row" style="margin-top:10px;gap:10px;">' +
+        colorOptions
+          .map(function (opt, idx) {
+            return (
+              '<button type="button" class="swatch-dot' +
+              (idx === activeColorIdx ? " is-selected" : "") +
+              '" data-color-name="' + opt.name + '" title="' + opt.name + '" aria-label="Select colour ' + opt.name + '" style="background:' + opt.hex + ';width:22px;height:22px;"></button>'
+            );
           })
           .join("") +
         "</div>" +
@@ -75,6 +89,17 @@
         "</details>" +
         "</div>";
 
+      var colorDots = container.querySelectorAll(".swatch-dot");
+      var colorLabel = document.getElementById("pdp-color-label");
+      colorDots.forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          colorDots.forEach(function (d) { d.classList.remove("is-selected"); });
+          dot.classList.add("is-selected");
+          selectedColor = dot.getAttribute("data-color-name") || product.color;
+          if (colorLabel) colorLabel.textContent = selectedColor;
+        });
+      });
+
       var pills = container.querySelectorAll(".size-pill");
       pills.forEach(function (pill) {
         pill.addEventListener("click", function () {
@@ -89,10 +114,10 @@
           var sel = container.querySelector(".size-pill.selected");
           var chosenSize = sel ? sel.textContent : product.sizes[0];
           if (window.StorefrontAddToBag) {
-            window.StorefrontAddToBag(product, chosenSize);
+            window.StorefrontAddToBag(product, chosenSize, selectedColor);
           }
           var fb = document.getElementById("pdp-feedback");
-          if (fb) fb.textContent = "Added (" + chosenSize + ") to your shopping bag.";
+          if (fb) fb.textContent = "Added (" + chosenSize + " · " + selectedColor + ") to your shopping bag.";
         });
       }
 

@@ -148,15 +148,21 @@
     grid.innerHTML = filtered
       .map(function (p) {
         var isSaved = wishlistIds.indexOf(p.id) !== -1;
-        var swatchesHtml = (p.swatches || [])
-          .map(function (hex) {
-            return '<span class="swatch-dot" style="background:' + hex + ';"></span>';
+        var colorOpts = catData.getColorOptions ? catData.getColorOptions(p) : [{ hex: "#f5f0e6", name: p.color }];
+        var defaultColor = colorOpts[0] ? colorOpts[0].name : p.color;
+        var swatchesHtml = colorOpts
+          .map(function (opt, idx) {
+            return (
+              '<button type="button" class="swatch-dot' +
+              (idx === 0 ? " is-selected" : "") +
+              '" data-swatch-color="' + opt.name + '" title="' + opt.name + '" aria-label="Select colour ' + opt.name + '" style="background:' + opt.hex + ';"></button>'
+            );
           })
           .join("");
         return (
-          '<article class="product-card">' +
+          '<article class="product-card" data-pid="' + p.id + '">' +
           '<div class="product-swatch">' +
-          '<a href="/product.html?pid=' + p.id + '" class="product-img-link">' +
+          '<a href="/product.html?pid=' + p.id + "&color=" + encodeURIComponent(defaultColor) + '" class="product-img-link">' +
           '<img src="' + p.img + '" alt="' + p.name + '" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'https://i.pinimg.com/736x/9c/23/c2/9c23c27e10646946281e822d47243d08.jpg\';" />' +
           "</a>" +
           '<button type="button" class="wishlist-heart-btn' + (isSaved ? " is-saved" : "") + '" data-wish-pid="' + p.id + '" aria-label="Save to Wishlist">&#9829;</button>' +
@@ -164,17 +170,35 @@
           "</div>" +
           '<div class="product-meta">' +
           '<div class="swatch-row">' + swatchesHtml + "</div>" +
-          '<h4><a href="/product.html?pid=' + p.id + '" class="product-title-link">' + p.name + "</a></h4>" +
+          '<h4><a href="/product.html?pid=' + p.id + "&color=" + encodeURIComponent(defaultColor) + '" class="product-title-link">' + p.name + "</a></h4>" +
           '<p class="price">' + p.priceInr + "</p>" +
           '<div class="card-actions-row">' +
-          '<button type="button" class="btn-outline quickshop-trigger" data-pid="' + p.id + '">Quick Shop</button>' +
-          '<a href="/product.html?pid=' + p.id + '" class="btn-outline" style="text-align:center;text-decoration:none;">View</a>' +
+          '<button type="button" class="btn-outline quickshop-trigger" data-pid="' + p.id + '" data-selected-color="' + defaultColor + '">Quick Shop</button>' +
+          '<a href="/product.html?pid=' + p.id + "&color=" + encodeURIComponent(defaultColor) + '" class="btn-outline product-view-link" style="text-align:center;text-decoration:none;">View</a>' +
           "</div>" +
           "</div>" +
           "</article>"
         );
       })
       .join("");
+
+    grid.querySelectorAll(".product-card").forEach(function (card) {
+      var dots = card.querySelectorAll(".swatch-dot");
+      var pid = card.getAttribute("data-pid");
+      dots.forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          dots.forEach(function (d) { d.classList.remove("is-selected"); });
+          dot.classList.add("is-selected");
+          var chosenColor = dot.getAttribute("data-swatch-color") || "";
+          var qsBtn = card.querySelector(".quickshop-trigger");
+          if (qsBtn) qsBtn.setAttribute("data-selected-color", chosenColor);
+          var newHref = "/product.html?pid=" + pid + "&color=" + encodeURIComponent(chosenColor);
+          card.querySelectorAll(".product-img-link, .product-title-link, .product-view-link").forEach(function (lnk) {
+            lnk.setAttribute("href", newHref);
+          });
+        });
+      });
+    });
 
     grid.querySelectorAll(".wishlist-heart-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {

@@ -1576,11 +1576,20 @@ body {
 }
 
 .swatch-dot {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
+  padding: 0;
   border-radius: 9999px;
   border: 1px solid var(--border-subtle);
   display: inline-block;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform 0.15s ease, outline-color 0.15s ease;
+}
+
+.swatch-dot:hover {
+  transform: scale(1.12);
 }
 
 .swatch-dot.is-selected {

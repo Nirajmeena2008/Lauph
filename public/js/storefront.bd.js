@@ -98,7 +98,7 @@
           '<img src="' + item.img + '" alt="' + item.name + '" referrerpolicy="no-referrer" />' +
           '<div class="bag-item-meta">' +
           "<h5>" + item.name + "</h5>" +
-          "<p>Size: " + item.size + " · " + item.priceInr + "</p>" +
+          "<p>Size: " + item.size + (item.color ? " · " + item.color : "") + " · " + item.priceInr + "</p>" +
           "</div>" +
           '<button type="button" class="bag-remove-btn" data-remove-idx="' + idx + '">Remove</button>' +
           "</div>"
@@ -118,12 +118,13 @@
     });
   }
 
-  function addItemToBag(product, size) {
+  function addItemToBag(product, size, color) {
     var catalogItem = CATALOG.find(function (c) { return c.id === product.id; });
     bagItems.push({
       id: product.id,
       name: product.name,
       size: size || "S",
+      color: color || (catalogItem && catalogItem.color) || product.colorName || "",
       priceInr: product.formattedInr || product.priceInr || (catalogItem && catalogItem.priceInr) || "₹75,000",
       priceNum: (catalogItem && catalogItem.priceNum) || product.priceNum || 75000,
       img: product.imageUrl || product.img || (catalogItem && catalogItem.img) || "",
@@ -311,7 +312,7 @@
     });
   }
 
-  function openQuickshop(pid) {
+  function openQuickshop(pid, preselectedColor) {
     var modal = document.getElementById("quickshop-modal");
     var body = document.getElementById("quickshop-body");
     if (!modal || !body) return;
@@ -321,17 +322,44 @@
         return r.json();
       })
       .then(function (product) {
+        var catalogItem = CATALOG.find(function (c) { return c.id === product.id; }) || product;
+        var colorOpts =
+          window.KhaiteCatalog && window.KhaiteCatalog.getColorOptions
+            ? window.KhaiteCatalog.getColorOptions(catalogItem)
+            : [{ hex: "#f5f0e6", name: product.colorName || "Classic" }];
+        var activeColorIdx = 0;
+        if (preselectedColor) {
+          var foundIdx = colorOpts.findIndex(function (c) {
+            return c.name.toLowerCase() === preselectedColor.toLowerCase();
+          });
+          if (foundIdx !== -1) activeColorIdx = foundIdx;
+        }
+        var chosenColor = (colorOpts[activeColorIdx] && colorOpts[activeColorIdx].name) || product.colorName || "Classic";
+
         body.innerHTML =
           '<p class="footer-heading" style="margin-bottom:6px;">' + product.brand + "</p>" +
           '<h3 style="font-family:var(--font-display);font-size:28px;font-weight:400;margin:0 0 8px;">' + product.name + "</h3>" +
           '<p class="price" style="margin-bottom:12px;">' + product.formattedInr + "</p>" +
-          '<p style="font-size:14px;color:var(--text-secondary);margin:0 0 16px;">' + product.description + "</p>" +
+          '<p style="font-size:14px;color:var(--text-secondary);margin:0 0 14px;">' + product.description + "</p>" +
+          '<div style="margin-bottom:14px;">' +
+          '<div class="pdp-label" style="margin-bottom:8px;">Colour: <strong id="qs-color-label">' + chosenColor + "</strong></div>" +
+          '<div class="swatch-row" style="gap:8px;">' +
+          colorOpts
+            .map(function (opt, idx) {
+              return (
+                '<button type="button" class="swatch-dot' +
+                (idx === activeColorIdx ? " is-selected" : "") +
+                '" data-qs-color="' + opt.name + '" title="' + opt.name + '" aria-label="Select colour ' + opt.name + '" style="background:' + opt.hex + ';width:18px;height:18px;"></button>'
+              );
+            })
+            .join("") +
+          "</div></div>" +
           '<div class="size-row">' +
           product.sizes
             .map(function (s, idx) {
               return (
                 '<button type="button" class="size-pill' +
-                (idx === 1 ? " selected" : "") +
+                (idx === 1 || product.sizes.length === 1 ? " selected" : "") +
                 '">' +
                 s +
                 "</button>"
@@ -340,6 +368,17 @@
             .join("") +
           "</div>" +
           '<button type="button" id="add-to-bag-btn" class="btn-primary">Add to Bag</button>';
+
+        var qsDots = body.querySelectorAll("[data-qs-color]");
+        var qsColorLabel = document.getElementById("qs-color-label");
+        qsDots.forEach(function (dot) {
+          dot.addEventListener("click", function () {
+            qsDots.forEach(function (d) { d.classList.remove("is-selected"); });
+            dot.classList.add("is-selected");
+            chosenColor = dot.getAttribute("data-qs-color") || chosenColor;
+            if (qsColorLabel) qsColorLabel.textContent = chosenColor;
+          });
+        });
 
         body.querySelectorAll(".size-pill").forEach(function (pill) {
           pill.addEventListener("click", function () {
@@ -354,7 +393,7 @@
         if (addBtn) {
           addBtn.addEventListener("click", function () {
             var selectedPill = body.querySelector(".size-pill.selected");
-            addItemToBag(product, selectedPill ? selectedPill.textContent : "S");
+            addItemToBag(product, selectedPill ? selectedPill.textContent : "S", chosenColor);
             modal.hidden = true;
           });
         }
@@ -368,7 +407,7 @@
   function bindQuickshopTriggers(root) {
     (root || document).querySelectorAll(".quickshop-trigger").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        openQuickshop(btn.getAttribute("data-pid"));
+        openQuickshop(btn.getAttribute("data-pid"), btn.getAttribute("data-selected-color"));
       });
     });
   }

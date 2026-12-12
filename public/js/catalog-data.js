@@ -577,9 +577,37 @@
     discover: ["Shop All", "KHAITE Collection", "KHAITE Atelier", "KHAITE Studio"],
   };
 
+  var HEX_COLOR_NAMES = {
+    "#f5f0e6": "Ivory Cream",
+    "#fafaf9": "Alabaster",
+    "#c29b75": "Warm Camel",
+    "#1c1917": "Obsidian",
+    "#041e3a": "Midnight Navy",
+    "#3f3f46": "Charcoal",
+    "#d6c5b3": "Sandstone",
+    "#d6d3d1": "Dove Grey",
+    "#e7e5e4": "Oatmeal",
+    "#57534e": "Taupe",
+    "#292524": "Espresso",
+    "#3e2723": "Dark Espresso",
+  };
+
+  function getColorOptions(product) {
+    var swatches = (product && product.swatches) || ["#f5f0e6"];
+    return swatches.map(function (hex, idx) {
+      var key = String(hex).toLowerCase();
+      var mapped = HEX_COLOR_NAMES[key] || (product && product.color) || "Classic";
+      if (idx === 0 && product && product.color && !HEX_COLOR_NAMES[key]) {
+        mapped = product.color;
+      }
+      return { hex: hex, name: mapped };
+    });
+  }
+
   window.KhaiteCatalog = {
     products: PRODUCTS,
     sectionCategories: SECTION_CATEGORIES,
+    getColorOptions: getColorOptions,
     getById: function (id) {
       return PRODUCTS.find(function (p) {
         return p.id === id;
