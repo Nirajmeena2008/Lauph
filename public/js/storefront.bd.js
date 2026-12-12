@@ -1,10 +1,10 @@
 (function () {
   "use strict";
 
-  var bagItems = [];
+  var bagItems = window.KhaiteCatalog ? window.KhaiteCatalog.getBag() : [];
   var wishlistLoaded = false;
 
-  var CATALOG = [
+  var CATALOG = (window.KhaiteCatalog && window.KhaiteCatalog.products) || [
     {
       id: "RL-W01",
       brand: "KHAITE Collection",
@@ -12,30 +12,6 @@
       priceInr: "₹1,25,900",
       priceNum: 125900,
       img: "https://i.pinimg.com/736x/9c/23/c2/9c23c27e10646946281e822d47243d08.jpg",
-    },
-    {
-      id: "RL-W02",
-      brand: "KHAITE Collection",
-      name: "Cream Cashmere Wrap Coat",
-      priceInr: "₹1,93,500",
-      priceNum: 193500,
-      img: "https://i.pinimg.com/736x/0d/3c/c8/0d3cc87233f32b17ba781270cfe28c9e.jpg",
-    },
-    {
-      id: "RL-W03",
-      brand: "KHAITE Atelier",
-      name: "Charcoal Tailored Coat & Ivory Dress",
-      priceInr: "₹75,600",
-      priceNum: 75600,
-      img: "https://i.pinimg.com/736x/33/43/34/3343349fb5f411d08850a4086585f5b1.jpg",
-    },
-    {
-      id: "RL-W04",
-      brand: "KHAITE Studio",
-      name: "Black Silk Evening Dress & Trench",
-      priceInr: "₹54,100",
-      priceNum: 54100,
-      img: "https://i.pinimg.com/736x/cc/99/d3/cc99d3e4e42f3b70782904474013f7d3.jpg",
     },
   ];
 
@@ -136,10 +112,30 @@
       btn.addEventListener("click", function () {
         var idx = parseInt(btn.getAttribute("data-remove-idx"), 10);
         bagItems.splice(idx, 1);
+        if (window.KhaiteCatalog) window.KhaiteCatalog.saveBag(bagItems);
         renderBag();
       });
     });
   }
+
+  function addItemToBag(product, size) {
+    var catalogItem = CATALOG.find(function (c) { return c.id === product.id; });
+    bagItems.push({
+      id: product.id,
+      name: product.name,
+      size: size || "S",
+      priceInr: product.formattedInr || product.priceInr || (catalogItem && catalogItem.priceInr) || "₹75,000",
+      priceNum: (catalogItem && catalogItem.priceNum) || product.priceNum || 75000,
+      img: product.imageUrl || product.img || (catalogItem && catalogItem.img) || "",
+    });
+    if (window.KhaiteCatalog) window.KhaiteCatalog.saveBag(bagItems);
+    renderBag();
+    var badge = document.getElementById("bag-count");
+    if (badge && window.MotionEffects) window.MotionEffects.popBag(badge);
+  }
+
+  window.StorefrontAddToBag = addItemToBag;
+  window.StorefrontBindQuickshop = bindQuickshopTriggers;
 
   function initBagDrawer() {
     var openBtn = document.getElementById("bag-toggle-btn");
@@ -358,18 +354,7 @@
         if (addBtn) {
           addBtn.addEventListener("click", function () {
             var selectedPill = body.querySelector(".size-pill.selected");
-            var catalogItem = CATALOG.find(function (c) { return c.id === product.id; });
-            bagItems.push({
-              id: product.id,
-              name: product.name,
-              size: selectedPill ? selectedPill.textContent : "S",
-              priceInr: product.formattedInr,
-              priceNum: catalogItem ? catalogItem.priceNum : 75000,
-              img: product.imageUrl,
-            });
-            renderBag();
-            var badge = document.getElementById("bag-count");
-            if (badge && window.MotionEffects) window.MotionEffects.popBag(badge);
+            addItemToBag(product, selectedPill ? selectedPill.textContent : "S");
             modal.hidden = true;
           });
         }
@@ -433,6 +418,7 @@
 
   function init() {
     initTabs();
+    renderBag();
     bindQuickshopTriggers(document);
     initBagDrawer();
     initSearch();

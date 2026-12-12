@@ -394,11 +394,17 @@
             "<ul>" +
             col.links
               .map(function (lnk, linkIdx) {
+                var targetCat = lnk === "Shop all" || lnk === "Shop All" ? activeTab.title : lnk;
+                var href =
+                  "/category.html?section=" +
+                  encodeURIComponent(key) +
+                  "&cat=" +
+                  encodeURIComponent(targetCat);
                 return (
                   '<li style="--item-delay:' +
                   (colIdx * 4 + linkIdx) * 45 +
                   'ms">' +
-                  '<a href="#for-you-section">' +
+                  '<a href="' + href + '">' +
                   lnk +
                   "</a></li>"
                 );
@@ -550,7 +556,15 @@
           var item = FLYOUT_DATA[key];
           var subLinks = item.tabs
             .map(function (t) {
-              return '<a class="mobile-l2-link" href="#for-you-section">' + t.title + "</a>";
+              return (
+                '<a class="mobile-l2-link" href="/category.html?section=' +
+                encodeURIComponent(key) +
+                "&cat=" +
+                encodeURIComponent(t.title) +
+                '">' +
+                t.title +
+                "</a>"
+              );
             })
             .join("");
           return (
