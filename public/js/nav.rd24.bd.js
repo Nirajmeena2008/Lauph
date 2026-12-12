@@ -12,229 +12,243 @@
   var IMG_NAVY_GOWN = "https://i.pinimg.com/736x/e2/2b/6e/e22b6e943c33f5502224d537a8620470.jpg";
   var IMG_BLACK_SILK = "https://i.pinimg.com/736x/cc/99/d3/cc99d3e4e42f3b70782904474013f7d3.jpg";
 
+  var DEFAULT_CARDS = [
+    { title: "Winter Atelier", img: IMG_ATELIER, href: "#atelier" },
+    { title: "Cashmere Edit", img: IMG_CASHMERE, href: "#cashmere" },
+    { title: "Eveningwear", img: IMG_NAVY_GOWN, href: "#eveningwear" },
+    { title: "Timeless Coats", img: IMG_TRENCH, href: "#for-you-section" },
+  ];
+
   var FLYOUT_DATA = {
-    "new-arrivals": {
-      label: "New Arrivals",
+    men: {
+      label: "Men",
       tabs: [
+        {
+          id: "brands",
+          title: "Brands",
+          groups: [{ heading: "Men's Brands", links: ["KHAITE Men", "Purple Label", "Double Studio", "Golf & Sport"] }],
+          cards: [
+            { title: "KHAITE Men", img: IMG_CHARCOAL, href: "#for-you-section" },
+            { title: "Purple Label", img: IMG_ATELIER, href: "#atelier" },
+            { title: "Double Studio", img: IMG_TRENCH, href: "#for-you-section" },
+            { title: "Sport & Golf", img: IMG_KNIT, href: "#cashmere" },
+          ],
+        },
         {
           id: "explore",
           title: "Explore",
-          groups: [
-            {
-              heading: "Featured Edits",
-              links: ["New Season", "Holiday Dressing", "Winter 2026 Atelier", "Wardrobe Classics", "Party Dressing", "Last Minute Gifts"],
-            },
-            {
-              heading: "Seasonal Highlights",
-              links: ["Satin & Silk Edit", "Cashmere Essentials", "Sculpted Outerwear"],
-            },
-          ],
-          cards: [
-            { title: "Satin & Camel", img: IMG_SATIN, href: "#for-you-section" },
-            { title: "Winter Cashmere", img: IMG_CASHMERE, href: "#cashmere" },
-            { title: "Belted Silhouettes", img: IMG_BELTED, href: "#for-you-section" },
-            { title: "City Trench", img: IMG_TRENCH, href: "#atelier" },
-          ],
+          groups: [{ heading: "Explore", links: ["New Arrivals", "Trending", "Quarter-Zips", "Winter Wardrobe", "Party Attire", "Wardrobe Essentials", "Last Minute Gifts"] }],
+          cards: DEFAULT_CARDS,
         },
         {
           id: "clothing",
           title: "Clothing",
-          groups: [
-            {
-              heading: "Ready-to-Wear",
-              links: ["Shop All", "Dresses & Jumpsuits", "Jackets & Coats", "Jumpers & Cardigans", "Shirts & Blouses", "Trousers & Tailoring"],
-            },
-          ],
-          cards: [
-            { title: "Charcoal Tailoring", img: IMG_CHARCOAL, href: "#for-you-section" },
-            { title: "Winter Knitwear", img: IMG_KNIT, href: "#cashmere" },
-            { title: "The Atelier", img: IMG_ATELIER, href: "#atelier" },
-          ],
+          groups: [{ heading: "Clothing", links: ["Shop all", "Sport Shirts", "T-Shirts", "Hoodies & Sweatshirts", "Casual Shirts", "Jumpers & Cardigans", "Jackets & Coats", "Trousers", "Jeans", "Shorts", "Blazers", "Suits & Tuxedos", "Formal Shirts", "Formalwear", "Tracksuits", "Sleepwear", "Denim", "Swimwear", "Matching Sets", "Unisex Collection"] }],
+          cards: DEFAULT_CARDS,
         },
         {
           id: "accessories",
-          title: "Bags & Accessories",
-          groups: [
-            {
-              heading: "Leather & Accents",
-              links: ["Leather Handbags", "Crossbody & Tote", "Hats, Scarves & Gloves", "Pearl Jewellery", "Silk Scarves"],
-            },
-          ],
-          cards: [
-            { title: "Pearl & Cashmere", img: IMG_CASHMERE, href: "#cashmere" },
-            { title: "Evening Accents", img: IMG_NAVY_GOWN, href: "#eveningwear" },
-            { title: "Minimalist Bags", img: IMG_BELTED, href: "#for-you-section" },
-          ],
+          title: "Accessories",
+          groups: [{ heading: "Accessories", links: ["Shop all", "Bags", "Caps, Hats & Scarves", "Wallets & Card Holders", "Belts & Braces", "Tech & Small Accessories", "Underwear & Socks", "Ties & Bow Ties", "Cufflinks & Jewellery", "Sunglasses", "Umbrellas", "Matching Accessories"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "shoes",
+          title: "Shoes",
+          groups: [{ heading: "Shoes", links: ["Shop all", "Trainers", "Casual Shoes", "Boots", "Formal Shoes", "Sandals & Flip Flops"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "big-tall",
+          title: "Big & Tall",
+          groups: [{ heading: "Big & Tall", links: ["Shop all", "Casual Shirts", "Sport Shirts", "T-Shirts", "Jackets & Coats", "Hoodies & Sweatshirts", "Jumpers & Cardigans", "Trousers"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "bear-shop",
+          title: "Heritage Shop",
+          groups: [{ heading: "Heritage Shop", links: ["Shop all"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "gifts-him",
+          title: "Gifts For Him",
+          groups: [{ heading: "Gifts For Him", links: ["Shop All Gifts", "Easy Gifts", "Our Favourite Gifts", "Heritage Shop", "Luxury Gifts", "Holiday Edit", "Cashmere Shop", "Gifts Under 180 €", "Matching Accessories", "Cable-Knit Shop", "Gift Sets"] }],
+          cards: DEFAULT_CARDS,
         },
       ],
     },
-    collection: {
-      label: "Collection",
+    women: {
+      label: "Women",
       tabs: [
         {
           id: "brands",
-          title: "Women's Lines",
-          groups: [
-            {
-              heading: "House Lines",
-              links: ["KHAITE Collection", "KHAITE Atelier", "KHAITE Studio", "KHAITE Essentials", "KHAITE Petite"],
-            },
-          ],
+          title: "Brands",
+          groups: [{ heading: "Women's Brands", links: ["KHAITE Collection", "KHAITE Atelier", "KHAITE Studio", "KHAITE Golf", "KHAITE Essentials"] }],
           cards: [
-            { title: "Collection", img: IMG_KNIT, href: "#for-you-section" },
+            { title: "Collection", img: IMG_SATIN, href: "#for-you-section" },
             { title: "KHAITE Atelier", img: IMG_CHARCOAL, href: "#atelier" },
             { title: "KHAITE Studio", img: IMG_ATELIER, href: "#for-you-section" },
             { title: "Evening Edit", img: IMG_WHITE_GOWN, href: "#eveningwear" },
           ],
         },
         {
+          id: "explore",
+          title: "Explore",
+          groups: [{ heading: "Explore", links: ["New Season", "Last Minute Gifts", "Trending", "Wardrobe Classics", "Party Dressing", "Winter Wardrobe"] }],
+          cards: [
+            { title: "Satin & Camel", img: IMG_SATIN, href: "#for-you-section" },
+            { title: "Winter Cashmere", img: IMG_CASHMERE, href: "#cashmere" },
+            { title: "Belted Silhouettes", img: IMG_BELTED, href: "#for-you-section" },
+          ],
+        },
+        {
           id: "clothing",
           title: "Clothing",
-          groups: [
-            {
-              heading: "By Category",
-              links: ["Shop All", "Dresses & Jumpsuits", "Shirts & Blouses", "Jackets & Coats", "Jumpers & Cardigans", "Trousers", "Blazers", "Skirts & Shorts", "Denim", "Sleepwear & Intimates"],
-            },
-          ],
-          cards: [
-            { title: "Bias-Cut Satin", img: IMG_SATIN, href: "#for-you-section" },
-            { title: "Tailored Wool", img: IMG_CHARCOAL, href: "#atelier" },
-            { title: "Cashmere Wraps", img: IMG_CASHMERE, href: "#cashmere" },
-          ],
+          groups: [{ heading: "Clothing", links: ["Shop all", "Dresses & Jumpsuits", "Shirts & Blouses", "Jackets & Coats", "Jumpers & Cardigans", "Trousers", "Blazers", "Skirts & Shorts", "T-Shirts & Tops", "Knit Shirts", "Hoodies & Sweatshirts", "Jeans", "Denim", "Sleepwear & Intimates", "Occasionwear", "Matching Sets", "Sportswear", "Curve", "Petite"] }],
+          cards: DEFAULT_CARDS,
         },
         {
           id: "bags",
           title: "Bags",
-          groups: [
-            {
-              heading: "Silhouettes",
-              links: ["Shop All", "Tote", "Shoulder", "Crossbody", "Top Handle", "Bucket", "Satchel"],
-            },
-          ],
-          cards: [
-            { title: "Everyday Tote", img: IMG_TRENCH, href: "#for-you-section" },
-            { title: "Evening Clutch", img: IMG_BLACK_SILK, href: "#eveningwear" },
-            { title: "Structured Satchel", img: IMG_BELTED, href: "#for-you-section" },
-          ],
+          groups: [{ heading: "Bags", links: ["Shop all", "Tote", "Shoulder", "Crossbody", "Top Handle", "Bucket", "Satchel"] }],
+          cards: DEFAULT_CARDS,
         },
         {
           id: "accessories",
           title: "Accessories",
-          groups: [
-            {
-              heading: "Finishing Touches",
-              links: ["Shop All", "Hats, Scarves & Gloves", "Belts", "Sunglasses", "Wallets & Small Accessories", "Jewellery", "Watches & Fine Jewellery"],
-            },
-          ],
-          cards: [
-            { title: "Pearl Jewellery", img: IMG_CASHMERE, href: "#cashmere" },
-            { title: "Silk & Belts", img: IMG_BELTED, href: "#for-you-section" },
-            { title: "Evening Details", img: IMG_NAVY_GOWN, href: "#eveningwear" },
-          ],
+          groups: [{ heading: "Accessories", links: ["Shop all", "Bags", "Hats, Scarves & Gloves", "Belts", "Sunglasses", "Wallets & Small Accessories", "Matching Accessories", "Jewellery", "Watches & Fine Jewellery", "Socks"] }],
+          cards: DEFAULT_CARDS,
         },
         {
           id: "shoes",
           title: "Shoes",
-          groups: [
-            {
-              heading: "Footwear",
-              links: ["Shop All", "Flats", "Heels", "Sandals & Wedges", "Trainers", "Boots"],
-            },
-          ],
-          cards: [
-            { title: "Atelier Boots", img: IMG_ATELIER, href: "#atelier" },
-            { title: "Evening Heels", img: IMG_BLACK_SILK, href: "#eveningwear" },
-            { title: "City Flats", img: IMG_TRENCH, href: "#for-you-section" },
-          ],
+          groups: [{ heading: "Shoes", links: ["Shop all", "Flats", "Heels", "Sandals & Wedges", "Trainers", "Boots"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "bear-shop",
+          title: "Heritage Shop",
+          groups: [{ heading: "Heritage Shop", links: ["Shop all"] }],
+          cards: DEFAULT_CARDS,
         },
         {
           id: "gifts-her",
           title: "Gifts For Her",
-          groups: [
-            {
-              heading: "Curated Gifting",
-              links: ["Shop All Gifts", "Easy Gifts", "Our Favourite Gifts", "Luxury Gifts", "Cashmere Shop", "Gift Sets"],
-            },
-          ],
-          cards: [
-            { title: "Holiday Gifts", img: IMG_BELTED, href: "#rlc-hero" },
-            { title: "Cashmere Gifts", img: IMG_CASHMERE, href: "#cashmere" },
-            { title: "Evening Gifts", img: IMG_WHITE_GOWN, href: "#eveningwear" },
-          ],
+          groups: [{ heading: "Gifts For Her", links: ["Shop All Gifts", "Easy Gifts", "Our Favourite Gifts", "Luxury Gifts", "Cashmere Shop", "Jewellery", "Matching Accessories", "Sleepwear", "Gift Sets", "Atelier Gifts"] }],
+          cards: DEFAULT_CARDS,
         },
       ],
     },
-    eveningwear: {
-      label: "Eveningwear",
+    kids: {
+      label: "Kids & Baby",
       tabs: [
         {
-          id: "occasion",
-          title: "Evening & Occasion",
-          groups: [
-            {
-              heading: "Silhouettes",
-              links: ["Column Gowns", "Satin Slip Dresses", "Velvet & Silk", "Evening Coats", "Cocktail Dresses"],
-            },
-            {
-              heading: "Evening Accessories",
-              links: ["Pearl Jewellery", "Evening Clutches", "Silk Scarves"],
-            },
-          ],
-          cards: [
-            { title: "Navy Column Gown", img: IMG_NAVY_GOWN, href: "#eveningwear" },
-            { title: "Black Silk & Trench", img: IMG_BLACK_SILK, href: "#eveningwear" },
-            { title: "White Coat & Gown", img: IMG_WHITE_GOWN, href: "#eveningwear" },
-          ],
+          id: "explore",
+          title: "Explore",
+          groups: [{ heading: "Explore", links: ["New Arrivals for Boys", "New Arrivals for Girls", "Last Minute Gifts for Boys", "Last Minute Gifts for Girls", "Holiday Dressing", "Outerwear Shop"] }],
+          cards: DEFAULT_CARDS,
         },
         {
-          id: "party",
-          title: "Party Dressing",
-          groups: [
-            {
-              heading: "Winter Celebrations",
-              links: ["Candlelit Evening", "Black-Tie Edit", "Statement Outerwear"],
-            },
-          ],
-          cards: [
-            { title: "Silk Georgette", img: IMG_BLACK_SILK, href: "#eveningwear" },
-            { title: "Ivory Satin", img: IMG_SATIN, href: "#for-you-section" },
-            { title: "Tailored Drama", img: IMG_ATELIER, href: "#atelier" },
-          ],
+          id: "age-range",
+          title: "Shop by Age Range",
+          groups: [{ heading: "Shop by Age Range", links: ["Boys 6-14 Years", "Boys 1½-6 Years", "Girls 7-14 Years", "Girls 1½-6½ Years", "Baby Boy", "Baby Girl"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "boys",
+          title: "Boys",
+          groups: [{ heading: "Boys", links: ["Shop All", "Trending", "Rugby & Knit Shirts", "Jackets & Coats", "Jumpers & Quarter-Zips", "Shirts", "Hoodies & Sweatshirts", "Trousers & Shorts", "T-Shirts", "Matching Outfits", "Mini Me", "Occasionwear", "Activewear", "Swimwear", "Underwear & Sleepwear", "Shoes", "Accessories", "Our Favourite Gifts"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "girls",
+          title: "Girls",
+          groups: [{ heading: "Girls", links: ["Shop All", "Trending", "Jumpers & Cardigans", "Dresses & Jumpsuits", "Jackets & Coats", "T-Shirts & Sweatshirts", "Tops & Shirts", "Skirts & Trousers", "Knit Shirts", "Matching Outfits", "Mini Me", "Occasionwear", "Activewear", "Underwear & Sleepwear", "Shoes", "Accessories", "Our Favourite Gifts"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "baby-boy",
+          title: "Baby Boy",
+          groups: [{ heading: "Baby Boy", links: ["Shop All", "New Arrivals", "Newborn Essentials", "All in Ones", "T-Shirts & Sweatshirts", "Bottoms", "Knit Shirts", "Shirts", "Jackets & Coats", "Knitwear", "Shoes & Accessories", "Outfits & Gift Sets"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "baby-girl",
+          title: "Baby Girl",
+          groups: [{ heading: "Baby Girl", links: ["Shop All", "New Arrivals", "Newborn Essentials", "All in Ones", "Dresses & Rompers", "Tops", "Knitwear", "Jackets & Coats", "Bottoms", "Shoes & Accessories", "Outfits & Gift Sets"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "icon-shop",
+          title: "Icon Shop",
+          groups: [{ heading: "Icon Shop", links: ["Shop all"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "bear-shop",
+          title: "Heritage Shop",
+          groups: [{ heading: "Heritage Shop", links: ["Boys", "Girls", "Baby"] }],
+          cards: DEFAULT_CARDS,
         },
       ],
     },
-    outerwear: {
-      label: "Outerwear",
+    home: {
+      label: "Home",
       tabs: [
         {
-          id: "coats",
-          title: "Coats & Trenches",
-          groups: [
-            {
-              heading: "Signature Coats",
-              links: ["Camel Trench Coats", "Cashmere Wrap Coats", "Double-Faced Wool", "Tailored Blazers", "Belted Overcoats"],
-            },
-          ],
-          cards: [
-            { title: "Camel Trench", img: IMG_TRENCH, href: "#for-you-section" },
-            { title: "Cream Cashmere", img: IMG_CASHMERE, href: "#cashmere" },
-            { title: "Charcoal Wool", img: IMG_CHARCOAL, href: "#for-you-section" },
-          ],
+          id: "explore",
+          title: "Explore",
+          groups: [{ heading: "Explore", links: ["New Arrivals", "Last Minute Gifts", "Seasonal Entertaining", "Home Accents", "The Heritage Shop", "For the Dog Lover"] }],
+          cards: DEFAULT_CARDS,
         },
         {
-          id: "cashmere-shop",
-          title: "Cashmere & Knitwear",
-          groups: [
-            {
-              heading: "Winter Warmth",
-              links: ["Brushed Cashmere", "Cable-Knit Jumpers", "Cardigans", "Cashmere Scarves"],
-            },
-          ],
-          cards: [
-            { title: "Winter Knitwear", img: IMG_KNIT, href: "#cashmere" },
-            { title: "Alabaster Wrap", img: IMG_CASHMERE, href: "#cashmere" },
-            { title: "Belted Layers", img: IMG_BELTED, href: "#for-you-section" },
-          ],
+          id: "brands",
+          title: "Brands",
+          groups: [{ heading: "Home Brands", links: ["KHAITE Home", "Atelier Home", "Studio Home"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "bedding",
+          title: "Bedding",
+          groups: [{ heading: "Bedding", links: ["Shop All", "Bedding Collections", "Duvet Covers", "Throws & Blankets", "Bed Sheets & Pillowcases", "Pillows & Cushions", "Shams"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "dining",
+          title: "Dining",
+          groups: [{ heading: "Dining", links: ["Shop All", "Tableware", "Drinkware", "Barware & Accessories", "Tableware Collections", "Barware Collections", "Artisan Collection"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "decor",
+          title: "Décor",
+          groups: [{ heading: "Décor", links: ["Shop All", "Decorative Accessories", "Frames", "Hurricanes", "Books & Games"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "bath",
+          title: "Bath",
+          groups: [{ heading: "Bath", links: ["Shop All", "Towels & Bath Mats", "Robes"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "coffee",
+          title: "Atelier Café",
+          groups: [{ heading: "Atelier Café", links: ["Shop all"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "home-gifting",
+          title: "Home Gifting",
+          groups: [{ heading: "Home Gifting", links: ["Shop All", "Housewarming Gifts", "Wedding Gifts", "Luxe Gifts", "Umbrellas"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "home-services",
+          title: "Home Services",
+          groups: [{ heading: "Home Services", links: ["Furniture & Rug Care"] }],
+          cards: DEFAULT_CARDS,
         },
       ],
     },
@@ -242,49 +256,56 @@
       label: "Gifts",
       tabs: [
         {
+          id: "for-everyone",
+          title: "For Everyone",
+          groups: [{ heading: "For Everyone", links: ["Easy Gifts", "Our Favourite Gifts", "Cable Shop", "Family Style"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "for-him",
+          title: "For Him",
+          groups: [{ heading: "For Him", links: ["Shop All Gifts", "Our Favourite Gifts", "Stocking Fillers", "Heritage Shop", "Luxury Gifts", "Personalised Gifts", "Cashmere Shop", "Gifts Under 180 €", "Matching Accessories", "Holiday Edit", "Gift Sets", "Father's Day Gifts"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
           id: "for-her",
           title: "For Her",
-          groups: [
-            {
-              heading: "Women's Gift Guide",
-              links: ["Shop All Gifts", "Our Favourite Gifts", "Easy Gifts", "Luxury Gifts", "Personalised Gifts", "Gift Sets"],
-            },
-          ],
+          groups: [{ heading: "For Her", links: ["Shop All Gifts", "Our Favourite Gifts", "Stocking Fillers", "Heritage Shop", "Luxury Gifts", "Personalised Gifts", "Cashmere Shop", "Matching Accessories", "Jewellery", "Sleepwear", "Gift Sets", "Atelier Gifts"] }],
           cards: [
             { title: "Holiday Gifts", img: IMG_BELTED, href: "#rlc-hero" },
             { title: "Cashmere & Pearls", img: IMG_CASHMERE, href: "#cashmere" },
-            { title: "Evening Classics", img: IMG_ATELIER, href: "#atelier" },
+            { title: "Evening Classics", img: IMG_BLACK_SILK, href: "#eveningwear" },
           ],
         },
         {
-          id: "cashmere-gifts",
-          title: "Cashmere Shop",
-          groups: [
-            {
-              heading: "Knitwear & Wraps",
-              links: ["Cashmere Coats", "Cable-Knit Sweaters", "Cashmere Scarves & Gloves", "Loungewear Sets"],
-            },
-          ],
-          cards: [
-            { title: "Cream Cashmere", img: IMG_CASHMERE, href: "#cashmere" },
-            { title: "Winter Knit", img: IMG_KNIT, href: "#cashmere" },
-            { title: "Ivory Bias", img: IMG_SATIN, href: "#for-you-section" },
-          ],
+          id: "for-boys",
+          title: "For Boys",
+          groups: [{ heading: "For Boys", links: ["Shop All Gifts", "Our Favourite Gifts", "Heritage Shop", "Stocking Fillers", "Cashmere Shop", "Gifts Under 120 €"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "for-girls",
+          title: "For Girls",
+          groups: [{ heading: "For Girls", links: ["Shop All Gifts", "Our Favourite Gifts", "Heritage Shop", "Stocking Fillers", "Cashmere Shop", "Gifts Under 120 €"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "for-baby",
+          title: "For Baby",
+          groups: [{ heading: "For Baby", links: ["Shop All Gifts", "Our Favourite Gifts", "Heritage Shop", "Cashmere Shop", "Gifts Under 120 €", "Gift Sets"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "for-home",
+          title: "For The Home",
+          groups: [{ heading: "For The Home", links: ["Shop All Gifts", "Our Favourite Gifts", "Heritage Shop", "Luxury Gifts", "Gifts Under 150 €", "Gift Sets", "For the Dog Lover", "Host and Hostess Gifts", "Wedding Gifts", "Thank You Gifts"] }],
+          cards: DEFAULT_CARDS,
         },
         {
           id: "more-ways",
           title: "More Ways To Give",
-          groups: [
-            {
-              heading: "Services",
-              links: ["Digital Gift Cards", "Complimentary Gift Boxing", "Find A Store"],
-            },
-          ],
-          cards: [
-            { title: "Signature Packaging", img: IMG_TRENCH, href: "#rlc-hero" },
-            { title: "The Atelier", img: IMG_ATELIER, href: "#atelier" },
-            { title: "Evening Edit", img: IMG_NAVY_GOWN, href: "#eveningwear" },
-          ],
+          groups: [{ heading: "More Ways To Give", links: ["Gift Cards", "Find A Store"] }],
+          cards: DEFAULT_CARDS,
         },
       ],
     },
@@ -294,62 +315,60 @@
         {
           id: "whats-new",
           title: "What's New",
-          groups: [
-            {
-              heading: "World of KHAITE",
-              links: ["Winter 2026 Campaign", "The Gift Guide", "Holiday Dressing", "Runway Archive"],
-            },
-          ],
+          groups: [{ heading: "What's New", links: ["Winter Fest", "Fall/Holiday 2026", "The Signature Shirt", "The Gift Guide"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "mens-brands",
+          title: "Men's Brands",
+          groups: [{ heading: "Men's Brands", links: ["KHAITE Men", "Purple Label", "Double Studio", "Men's Golf"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "womens-brands",
+          title: "Women's Brands",
+          groups: [{ heading: "Women's Brands", links: ["KHAITE Collection", "KHAITE Atelier", "KHAITE Studio", "KHAITE Golf"] }],
           cards: [
-            { title: "The Atelier", img: IMG_ATELIER, href: "#atelier" },
-            { title: "Winter Knitwear", img: IMG_KNIT, href: "#cashmere" },
-            { title: "Timeless Tailoring", img: IMG_TRENCH, href: "#for-you-section" },
+            { title: "Collection", img: IMG_SATIN, href: "#for-you-section" },
+            { title: "Atelier", img: IMG_ATELIER, href: "#atelier" },
+            { title: "Evening", img: IMG_WHITE_GOWN, href: "#eveningwear" },
           ],
         },
         {
-          id: "atelier",
-          title: "The Women's Atelier",
-          groups: [
-            {
-              heading: "Craftsmanship",
-              links: ["Timeless by Design", "Crafted to Endure", "Italian Silk & Mulberry Satin", "Double-Faced Cashmere"],
-            },
-          ],
-          cards: [
-            { title: "Atelier Study", img: IMG_CHARCOAL, href: "#atelier" },
-            { title: "Column Gowns", img: IMG_WHITE_GOWN, href: "#eveningwear" },
-            { title: "Belted Trench", img: IMG_TRENCH, href: "#for-you-section" },
-          ],
+          id: "kids-baby",
+          title: "Kids & Baby",
+          groups: [{ heading: "Kids & Baby", links: ["Boys 6-14 Years", "Boys 1½-6 Years", "Girls 7-14 Years", "Girls 1½-6½ Years", "Baby Boy", "Baby Girl", "Mini Me for Boys", "Mini Me for Girls"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "home-brands",
+          title: "Home Brands",
+          groups: [{ heading: "Home Brands", links: ["KHAITE Home", "Atelier Home", "Studio Home", "Atelier Café"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "timeless",
+          title: "Timeless by Design",
+          groups: [{ heading: "Timeless by Design", links: ["Timeless by Design", "Crafted to Endure", "Design With Intent"] }],
+          cards: DEFAULT_CARDS,
+        },
+        {
+          id: "restaurants",
+          title: "Restaurants",
+          groups: [{ heading: "Restaurants", links: ["Atelier Café", "New York City", "Chicago", "Milan", "Paris", "Chengdu"] }],
+          cards: DEFAULT_CARDS,
         },
         {
           id: "stores",
           title: "Our Stores",
-          groups: [
-            {
-              heading: "Boutiques",
-              links: ["Flagship Stores", "Find A Store", "Private Styling Appointments"],
-            },
-          ],
-          cards: [
-            { title: "New York Flagship", img: IMG_ATELIER, href: "#atelier" },
-            { title: "Private Salon", img: IMG_CASHMERE, href: "#cashmere" },
-            { title: "Seasonal Edit", img: IMG_SATIN, href: "#for-you-section" },
-          ],
+          groups: [{ heading: "Our Stores", links: ["Flagship Stores", "Find A Store", "Made To Measure"] }],
+          cards: DEFAULT_CARDS,
         },
         {
           id: "inspiration",
           title: "Inspiration",
-          groups: [
-            {
-              heading: "Style Guides",
-              links: ["Women's Timeless Capsule Wardrobe", "A Guide to Evening Silk", "Cashmere Care Guide", "How to Layer Outerwear"],
-            },
-          ],
-          cards: [
-            { title: "Capsule Wardrobe", img: IMG_BELTED, href: "#for-you-section" },
-            { title: "Evening Guide", img: IMG_NAVY_GOWN, href: "#eveningwear" },
-            { title: "Coat Tailoring", img: IMG_CHARCOAL, href: "#atelier" },
-          ],
+          groups: [{ heading: "Inspiration", links: ["Outfit Style Guides", "Fabric Care Guides", "How to Style Linen", "Men’s Capsule Wardrobe", "A Guide to Types of Bags", "Women’s Timeless Capsule Wardrobe", "Handbag Aftercare", "How to Care for Your Denim"] }],
+          cards: DEFAULT_CARDS,
         },
       ],
     },
@@ -582,7 +601,6 @@
       if (e.key === "Escape") closeFlyout();
     });
 
-    // Populate mobile drilldown drawer with Level-1 -> Level-2 tabs
     var mobileNav = document.getElementById("mobile-drilldown-nav");
     if (mobileNav) {
       mobileNav.innerHTML = Object.keys(FLYOUT_DATA)

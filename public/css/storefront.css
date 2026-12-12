@@ -277,9 +277,9 @@ body {
 
 .primary-nav a {
   position: relative;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.9px;
   text-transform: uppercase;
   color: var(--text-inverse);
   text-decoration: none;
