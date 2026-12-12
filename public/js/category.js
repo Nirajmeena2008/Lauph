@@ -16,6 +16,14 @@
     discover: "Discover",
   };
 
+  var SECTION_SUBTITLES = {
+    women: "Sculpted tailoring, mulberry silk, and double-faced cashmere.",
+    kids: "Heirloom knitwear, tailored coats, and newborn cashmere gift sets.",
+    home: "Italian-woven cashmere throws, fine bone china, and Roman travertine accents.",
+    gifts: "Curated luxury gift trunks, freshwater pearls, and keepsake boxes.",
+    discover: "Explore the complete KHAITE world across ready-to-wear, home, and gifting.",
+  };
+
   function getBaseProducts() {
     var all = catData.products;
     var bySection = all.filter(function (p) {
@@ -30,12 +38,16 @@
 
     var needle = activeCat.toLowerCase();
     var direct = bySection.filter(function (p) {
+      var catLower = p.category.toLowerCase();
+      var styleLower = p.style.toLowerCase();
       return (
-        p.category.toLowerCase() === needle ||
+        catLower === needle ||
+        needle.includes(catLower) ||
         p.brand.toLowerCase().includes(needle) ||
-        p.style.toLowerCase().includes(needle) ||
+        styleLower.includes(needle) ||
+        needle.includes(styleLower) ||
         p.name.toLowerCase().includes(needle) ||
-        (needle.includes("cashmere") && (p.name.toLowerCase().includes("cashmere") || p.category.toLowerCase().includes("jumpers"))) ||
+        (needle.includes("cashmere") && (p.name.toLowerCase().includes("cashmere") || catLower.includes("jumpers"))) ||
         (needle.includes("evening") && (p.style === "Gown" || p.style === "Cocktail" || p.name.toLowerCase().includes("evening"))) ||
         (needle.includes("coat") && p.category === "Jackets & Coats") ||
         (needle.includes("dress") && p.category === "Dresses & Jumpsuits") ||
@@ -49,6 +61,7 @@
     var secLabel = SECTION_LABELS[section] || "Women";
     var bc = document.getElementById("plp-breadcrumbs");
     var titleEl = document.getElementById("plp-title");
+    var subtitleEl = document.getElementById("plp-subtitle");
     var pillsEl = document.getElementById("plp-category-pills");
 
     if (bc) {
@@ -58,8 +71,21 @@
         (activeCat !== "Shop All" ? ' <span>/</span> <span>' + activeCat + "</span>" : "");
     }
     if (titleEl) {
-      titleEl.textContent =
-        activeCat === "Shop All" ? secLabel + "'s Collection" : secLabel + "'s " + activeCat;
+      if (activeCat === "Shop All") {
+        var allTitles = {
+          women: "Women's Collection",
+          kids: "Kids & Baby Collection",
+          home: "KHAITE Home",
+          gifts: "The Gift Guide",
+          discover: "Discover KHAITE",
+        };
+        titleEl.textContent = allTitles[section] || secLabel;
+      } else {
+        titleEl.textContent = secLabel + " — " + activeCat;
+      }
+    }
+    if (subtitleEl) {
+      subtitleEl.textContent = SECTION_SUBTITLES[section] || SECTION_SUBTITLES.women;
     }
     document.title = (titleEl ? titleEl.textContent : secLabel) + " | KHAITE® India";
 
