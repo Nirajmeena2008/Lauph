@@ -20,64 +20,6 @@
   ];
 
   var FLYOUT_DATA = {
-    men: {
-      label: "Men",
-      tabs: [
-        {
-          id: "brands",
-          title: "Brands",
-          groups: [{ heading: "Men's Brands", links: ["KHAITE Men", "Purple Label", "Double Studio", "Golf & Sport"] }],
-          cards: [
-            { title: "KHAITE Men", img: IMG_CHARCOAL, href: "#for-you-section" },
-            { title: "Purple Label", img: IMG_ATELIER, href: "#atelier" },
-            { title: "Double Studio", img: IMG_TRENCH, href: "#for-you-section" },
-            { title: "Sport & Golf", img: IMG_KNIT, href: "#cashmere" },
-          ],
-        },
-        {
-          id: "explore",
-          title: "Explore",
-          groups: [{ heading: "Explore", links: ["New Arrivals", "Trending", "Quarter-Zips", "Winter Wardrobe", "Party Attire", "Wardrobe Essentials", "Last Minute Gifts"] }],
-          cards: DEFAULT_CARDS,
-        },
-        {
-          id: "clothing",
-          title: "Clothing",
-          groups: [{ heading: "Clothing", links: ["Shop all", "Sport Shirts", "T-Shirts", "Hoodies & Sweatshirts", "Casual Shirts", "Jumpers & Cardigans", "Jackets & Coats", "Trousers", "Jeans", "Shorts", "Blazers", "Suits & Tuxedos", "Formal Shirts", "Formalwear", "Tracksuits", "Sleepwear", "Denim", "Swimwear", "Matching Sets", "Unisex Collection"] }],
-          cards: DEFAULT_CARDS,
-        },
-        {
-          id: "accessories",
-          title: "Accessories",
-          groups: [{ heading: "Accessories", links: ["Shop all", "Bags", "Caps, Hats & Scarves", "Wallets & Card Holders", "Belts & Braces", "Tech & Small Accessories", "Underwear & Socks", "Ties & Bow Ties", "Cufflinks & Jewellery", "Sunglasses", "Umbrellas", "Matching Accessories"] }],
-          cards: DEFAULT_CARDS,
-        },
-        {
-          id: "shoes",
-          title: "Shoes",
-          groups: [{ heading: "Shoes", links: ["Shop all", "Trainers", "Casual Shoes", "Boots", "Formal Shoes", "Sandals & Flip Flops"] }],
-          cards: DEFAULT_CARDS,
-        },
-        {
-          id: "big-tall",
-          title: "Big & Tall",
-          groups: [{ heading: "Big & Tall", links: ["Shop all", "Casual Shirts", "Sport Shirts", "T-Shirts", "Jackets & Coats", "Hoodies & Sweatshirts", "Jumpers & Cardigans", "Trousers"] }],
-          cards: DEFAULT_CARDS,
-        },
-        {
-          id: "bear-shop",
-          title: "Heritage Shop",
-          groups: [{ heading: "Heritage Shop", links: ["Shop all"] }],
-          cards: DEFAULT_CARDS,
-        },
-        {
-          id: "gifts-him",
-          title: "Gifts For Him",
-          groups: [{ heading: "Gifts For Him", links: ["Shop All Gifts", "Easy Gifts", "Our Favourite Gifts", "Heritage Shop", "Luxury Gifts", "Holiday Edit", "Cashmere Shop", "Gifts Under 180 €", "Matching Accessories", "Cable-Knit Shop", "Gift Sets"] }],
-          cards: DEFAULT_CARDS,
-        },
-      ],
-    },
     women: {
       label: "Women",
       tabs: [
