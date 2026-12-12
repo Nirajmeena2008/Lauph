@@ -17,38 +17,60 @@
   var animate = M.animate;
   var stagger = M.stagger;
   var inView = M.inView;
+  var scroll = M.scroll;
   var hover = M.hover;
   var press = M.press;
   var spring = M.spring;
 
   var LUXURY_EASE = [0.22, 1, 0.36, 1];
 
-  function initProductGridInView() {
-    var grid = document.querySelector("#for-you-prod-recs-tab .product-grid");
-    if (!grid || typeof inView !== "function") return;
+  function initScrollProgress() {
+    var bar = document.getElementById("scroll-progress");
+    if (!bar || typeof scroll !== "function") return;
+    scroll(animate(bar, { scaleX: [0, 1] }, { ease: "linear" }));
+  }
 
-    inView(
-      grid,
-      function () {
-        var cards = grid.querySelectorAll(".product-card");
-        if (!cards.length) return;
-        animate(
-          cards,
-          { y: [18, 0], scale: [0.985, 1] },
-          {
-            duration: 0.65,
-            delay: stagger(0.08),
-            ease: LUXURY_EASE,
-          }
-        );
-      },
-      { amount: 0.15 }
-    );
+  function initEditorialInView() {
+    if (typeof inView !== "function") return;
+
+    var duoGrid = document.querySelector(".editorial-duo");
+    if (duoGrid) {
+      inView(
+        duoGrid,
+        function () {
+          var cards = duoGrid.querySelectorAll(".duo-card");
+          if (!cards.length) return;
+          animate(
+            cards,
+            { y: [20, 0] },
+            { duration: 0.75, delay: stagger(0.12), ease: LUXURY_EASE }
+          );
+        },
+        { amount: 0.1 }
+      );
+    }
+
+    var productGrid = document.querySelector("#for-you-prod-recs-tab .product-grid");
+    if (productGrid) {
+      inView(
+        productGrid,
+        function () {
+          var cards = productGrid.querySelectorAll(".product-card");
+          if (!cards.length) return;
+          animate(
+            cards,
+            { y: [18, 0], scale: [0.985, 1] },
+            { duration: 0.65, delay: stagger(0.08), ease: LUXURY_EASE }
+          );
+        },
+        { amount: 0.15 }
+      );
+    }
   }
 
   function initTactileButtons() {
     if (typeof press === "function") {
-      press(".btn-outline, .btn-primary, .tab-btn", function (el) {
+      press(".btn-outline, .btn-primary, .tab-btn, .size-pill", function (el) {
         animate(el, { scale: 0.96 }, { type: spring, stiffness: 500, damping: 30 });
         return function () {
           animate(el, { scale: 1 }, { type: spring, stiffness: 420, damping: 24 });
@@ -110,7 +132,8 @@
   };
 
   function init() {
-    initProductGridInView();
+    initScrollProgress();
+    initEditorialInView();
     initTactileButtons();
     initHeroLinksEntrance();
   }
