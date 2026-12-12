@@ -170,7 +170,7 @@ const PRODUCTS = {
     sizes: ["One Size"],
     color: "cream",
     colorName: "Alabaster",
-    imageUrl: "https://i.pinimg.com/736x/04/b0/cd/04b0cd6c8500cad612fdd44f7db5e8c.jpg",
+    imageUrl: "https://i.pinimg.com/736x/f6/7e/c2/f67ec2b88b95fcce9da34ed50e2cca24.jpg",
     description: "Lustrous baroque freshwater pearl strand paired with a hand-rolled Italian silk scarf.",
   },
   "RL-W15": {
@@ -326,7 +326,7 @@ const PRODUCTS = {
     sizes: ["One Size"],
     color: "cream",
     colorName: "Alabaster",
-    imageUrl: "https://i.pinimg.com/736x/04/b0/cd/04b0cd6c8500cad612fdd44f7db5e8c.jpg",
+    imageUrl: "https://i.pinimg.com/736x/f6/7e/c2/f67ec2b88b95fcce9da34ed50e2cca24.jpg",
     description: "Lustrous baroque pearl strand and printed mulberry silk twill scarf packaged for gifting.",
   },
   "RL-G03": {

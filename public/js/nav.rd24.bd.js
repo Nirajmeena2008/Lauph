@@ -13,7 +13,7 @@
   var IMG_BLACK_SILK = "https://i.pinimg.com/736x/cc/99/d3/cc99d3e4e42f3b70782904474013f7d3.jpg";
   var IMG_HANDBAG = "https://i.pinimg.com/736x/aa/26/cb/aa26cb62189fb5a05b64543e18188e12.jpg";
   var IMG_PUMPS = "https://i.pinimg.com/736x/a6/8e/46/a68e46d0d90100bbe8b57e47529d214d.jpg";
-  var IMG_PEARL_SCARF = "https://i.pinimg.com/736x/04/b0/cd/04b0cd6c8500cad612fdd44f7db5e8c.jpg";
+  var IMG_PEARL_SCARF = "https://i.pinimg.com/736x/f6/7e/c2/f67ec2b88b95fcce9da34ed50e2cca24.jpg";
   var IMG_GIFT_BOX = "https://i.pinimg.com/736x/2f/cf/73/2fcf735d75eb34085f62b27f76272f5a.jpg";
   var IMG_KIDS_GIRLS_DRESS = "https://i.pinimg.com/736x/5b/c8/b4/5bc8b41cde75cc55105ed0fd49bb7f13.jpg";
   var IMG_KIDS_GIRLS_CARDIGAN = "https://i.pinimg.com/736x/fa/87/a4/fa87a4dbb9be017dc9af7b141f52eeee.jpg";

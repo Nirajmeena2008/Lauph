@@ -157,7 +157,7 @@
           '<article class="product-card">' +
           '<div class="product-swatch">' +
           '<a href="/product.html?pid=' + p.id + '" class="product-img-link">' +
-          '<img src="' + p.img + '" alt="' + p.name + '" referrerpolicy="no-referrer" />' +
+          '<img src="' + p.img + '" alt="' + p.name + '" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'https://i.pinimg.com/736x/9c/23/c2/9c23c27e10646946281e822d47243d08.jpg\';" />' +
           "</a>" +
           '<button type="button" class="wishlist-heart-btn' + (isSaved ? " is-saved" : "") + '" data-wish-pid="' + p.id + '" aria-label="Save to Wishlist">&#9829;</button>' +
           '<span class="brand-tag">' + p.brand + "</span>" +
