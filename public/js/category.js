@@ -11,7 +11,7 @@
   var SECTION_LABELS = {
     women: "Women",
     kids: "Kids & Baby",
-    home: "Home",
+    home: "Decor",
     gifts: "Gifts",
     discover: "Discover",
   };
@@ -75,7 +75,7 @@
         var allTitles = {
           women: "Women's Collection",
           kids: "Kids & Baby Collection",
-          home: "KHAITE Home",
+          home: "KHAITE Decor",
           gifts: "The Gift Guide",
           discover: "Discover KHAITE",
         };

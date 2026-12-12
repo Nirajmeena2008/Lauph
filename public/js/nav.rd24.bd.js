@@ -183,7 +183,7 @@
       ],
     },
     home: {
-      label: "Home",
+      label: "Decor",
       tabs: [
         {
           id: "explore",
