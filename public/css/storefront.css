@@ -57,7 +57,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-sans);
   color: var(--text-primary);
   background: var(--surface-primary);
@@ -223,6 +223,9 @@ body {
 .site-header.is-scrolled .brand-wordmark,
 .site-header.is-scrolled .icon-btn,
 .site-header.is-scrolled .primary-nav a,
+.site-header.is-solid-header .brand-wordmark,
+.site-header.is-solid-header .icon-btn,
+.site-header.is-solid-header .primary-nav a,
 .site-header.menu-active .primary-nav a,
 .site-header.menu-active .brand-wordmark,
 .site-header.menu-active .icon-btn {
@@ -230,6 +233,7 @@ body {
 }
 
 .site-header.is-scrolled .bag-badge,
+.site-header.is-solid-header .bag-badge,
 .site-header.menu-active .bag-badge {
   background: var(--accent-primary);
   color: var(--text-inverse);

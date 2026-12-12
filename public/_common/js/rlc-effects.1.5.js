@@ -8,6 +8,10 @@
     var header = document.querySelector(".site-header");
     if (!header) return;
     function updateHeader() {
+      if (header.classList.contains("is-solid-header")) {
+        header.classList.add("is-scrolled");
+        return;
+      }
       header.classList.toggle("is-scrolled", window.scrollY > 60);
     }
     window.addEventListener("scroll", updateHeader, { passive: true });
