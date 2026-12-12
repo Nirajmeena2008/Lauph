@@ -164,6 +164,7 @@
     var input = document.getElementById("site-search-input");
     var resultsEl = document.getElementById("search-results-grid");
     var overlay = document.getElementById("rlc-search-overlay");
+    var clearBtn = document.getElementById("search-clear-btn");
     if (!input || !resultsEl) return;
 
     function renderResults(q) {
@@ -194,7 +195,124 @@
     input.addEventListener("input", function () {
       renderResults(input.value);
     });
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        input.value = "";
+        renderResults("");
+        input.focus();
+      });
+    }
+    document.querySelectorAll(".trending-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var term = chip.getAttribute("data-search-term") || "";
+        input.value = term;
+        renderResults(term);
+      });
+    });
     renderResults("");
+  }
+
+  function initCountrySelector() {
+    var btn = document.getElementById("country-selector-btn");
+    var panel = document.getElementById("country-selector-panel");
+    var closeBtn = document.getElementById("country-close-btn");
+    var label = document.getElementById("current-region-label");
+    if (!btn || !panel) return;
+
+    btn.addEventListener("click", function () {
+      var nextHidden = !panel.hidden;
+      panel.hidden = nextHidden;
+      btn.setAttribute("aria-expanded", nextHidden ? "false" : "true");
+    });
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        panel.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+      });
+    }
+    panel.querySelectorAll(".country-option").forEach(function (opt) {
+      opt.addEventListener("click", function () {
+        panel.querySelectorAll(".country-option").forEach(function (o) {
+          o.classList.remove("is-selected");
+        });
+        opt.classList.add("is-selected");
+        if (label) label.textContent = opt.getAttribute("data-region");
+        panel.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  function initWishlistShortcut() {
+    var btn = document.getElementById("wishlist-toggle-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var wishlistTab = document.querySelector('[data-tab-target="for-you-wishlist-tab"]');
+      if (wishlistTab) wishlistTab.click();
+      var section = document.getElementById("for-you-section");
+      if (section) section.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
+  function initAccountModal() {
+    var openBtn = document.getElementById("account-toggle-btn");
+    var drawerBtn = document.getElementById("drawer-signin-btn");
+    var modal = document.getElementById("account-modal");
+    var closeBtn = document.getElementById("account-close-btn");
+    var statusEl = document.getElementById("account-status");
+    if (!modal) return;
+
+    function openAccount() {
+      var menuDrawer = document.getElementById("rlc-flyout-drawer");
+      if (menuDrawer) {
+        menuDrawer.classList.remove("is-open");
+        menuDrawer.setAttribute("aria-hidden", "true");
+      }
+      modal.hidden = false;
+      if (window.MotionEffects) {
+        window.MotionEffects.openModal(modal.querySelector(".modal-card"));
+      }
+    }
+
+    if (openBtn) openBtn.addEventListener("click", openAccount);
+    if (drawerBtn) drawerBtn.addEventListener("click", openAccount);
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        modal.hidden = true;
+      });
+    }
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) modal.hidden = true;
+    });
+
+    modal.querySelectorAll("[data-account-tab]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var target = tab.getAttribute("data-account-tab");
+        modal.querySelectorAll("[data-account-tab]").forEach(function (t) {
+          t.classList.toggle("active", t === tab);
+        });
+        var signInForm = document.getElementById("account-signin-form");
+        var regForm = document.getElementById("account-register-form");
+        if (signInForm) signInForm.hidden = target !== "signin";
+        if (regForm) regForm.hidden = target !== "register";
+        if (statusEl) statusEl.textContent = "";
+      });
+    });
+
+    ["account-signin-form", "account-register-form"].forEach(function (formId) {
+      var form = document.getElementById(formId);
+      if (!form) return;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (statusEl) {
+          statusEl.textContent =
+            formId === "account-signin-form"
+              ? "Welcome back to KHAITE Women."
+              : "Your KHAITE Women account has been created.";
+        }
+        form.reset();
+      });
+    });
   }
 
   function openQuickshop(pid) {
@@ -298,6 +416,10 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         if (modal) modal.hidden = true;
+        var accModal = document.getElementById("account-modal");
+        if (accModal) accModal.hidden = true;
+        var countryPanel = document.getElementById("country-selector-panel");
+        if (countryPanel) countryPanel.hidden = true;
         var bagDrawer = document.getElementById("rlc-bag-drawer");
         if (bagDrawer) {
           bagDrawer.classList.remove("is-open");
@@ -314,6 +436,9 @@
     bindQuickshopTriggers(document);
     initBagDrawer();
     initSearch();
+    initCountrySelector();
+    initWishlistShortcut();
+    initAccountModal();
     initNewsletter();
     initModalClose();
   }
