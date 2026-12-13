@@ -47,6 +47,7 @@
         styleLower.includes(needle) ||
         needle.includes(styleLower) ||
         p.name.toLowerCase().includes(needle) ||
+        (needle.includes("new") && p.badge.toLowerCase().includes("new")) ||
         (needle.includes("cashmere") && (p.name.toLowerCase().includes("cashmere") || catLower.includes("jumpers"))) ||
         (needle.includes("evening") && (p.style === "Gown" || p.style === "Cocktail" || p.name.toLowerCase().includes("evening"))) ||
         (needle.includes("coat") && p.category === "Jackets & Coats") ||
